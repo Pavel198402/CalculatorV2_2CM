@@ -11,13 +11,15 @@ int main()
     Calculator calc1;
 
     calc1.setStartValue(10);
+    calc.setStartValue(10);
     
-
-    cout << calc.calculate('+', 5) << endl;
-    cout << calc.calculate('*', 2) << endl;
-    cout << calc.calculate('-', 8) << endl;
-    cout << calc.calculate('/', 2) << endl;
-    cout << calc1.calculate('-', 10) << endl;
+    cout << calc.calculate(2, '+').calculate(4, '-').calculate(5, '*').GetCurrentValue() << endl;
+        // cout << calc.calculate('+', 5) << endl;
+    //cout << calc.calculate('*', 2) << endl;
+   // cout << calc.calculate('-', 8) << endl;
+   // cout << calc.calculate('/', 2) << endl;
+    int result = Calculator::calculate(10, 10, '+');
+    cout << result << endl;
     return 0;
 }
 
