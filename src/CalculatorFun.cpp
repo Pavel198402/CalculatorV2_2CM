@@ -1,7 +1,57 @@
 #include <iostream>
 #include "HeadCalculator.h"
 
+Calculator& Calculator:: operator-(int value)
+{
+memory = memory - value;
+	return *this;
+}
+Calculator& Calculator:: operator+(int value)
+{
+    memory = memory + value;
+    return *this;
+}
+Calculator& Calculator:: operator/(int value)
+{
+    if (!value) {
 
+		std::cerr << "Error: Division by zero!" << std::endl;
+		return *this;
+    }
+
+    memory = memory / value;
+    return *this;
+}
+Calculator& Calculator:: operator*(int value)
+{
+    memory = memory * value;
+    return *this;
+}
+Calculator& Calculator:: operator-=(int value)
+{
+    memory = memory -= value;
+    return *this;
+}
+Calculator& Calculator:: operator+=(int value)
+{
+    memory = memory += value;
+    return *this;
+}
+Calculator& Calculator:: operator/=(int value)
+{
+    if (!value) {
+
+        std::cerr << "Error: Division by zero!" << std::endl;
+        return *this;
+    }
+    memory = memory /= value;
+    return *this;
+}
+Calculator& Calculator:: operator*=(int value)
+{
+    memory = memory *= value;
+    return *this;
+}
 void Calculator::setStartValue(int value)
     {
         memory = value;
