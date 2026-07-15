@@ -1,14 +1,30 @@
 #include <iostream>
 #include "HeadCalculator.h"
 
-//int memory = 0;
 
 void Calculator::setStartValue(int value)
     {
         memory = value;
     }
+int Calculator::GetCurrentValue()
+{
+    return memory;
+}
+int Calculator::calculate(const int& value1, const int& value2, const char& operation)
+{
+    int result = 0;
 
-    int Calculator::calculate(char operation, int value)
+    switch (operation)
+    {
+    case '+':
+        result = value1 + value2;
+        break;
+    }
+
+    return result;
+
+}
+    Calculator& Calculator::calculate(const int& value, const char& operation)
     {
         switch (operation)
         {
@@ -30,5 +46,5 @@ void Calculator::setStartValue(int value)
             break;
         }
 
-        return memory;
+        return *this;
     }
