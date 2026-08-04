@@ -2,33 +2,37 @@
 //
 #include <iostream>
 #include "HeadCalculator.h"
-
+#include <stdexcept>
 using namespace std;
-
 int main()
 {
     Calculator calc;
     Calculator calc1;
-	Calculator calc2;
+    Calculator calc2;
 
     calc1.setStartValue(10);
     calc.setStartValue(10);
     calc2.setStartValue(10);
-    
-    
-    cout << calc.calculate(2, '+').calculate(4, '-').calculate(5, '*').GetCurrentValue() << endl;
-    
-        // cout << calc.calculate('+', 5) << endl;
-    //cout << calc.calculate('*', 2) << endl;
-   // cout << calc.calculate('-', 8) << endl;
-   // cout << calc.calculate('/', 2) << endl;
-    int result = Calculator::calculate(10, 10, '+');
-    cout << result << endl;
-    
+  
 
-   
-    std::cout << ((((calc2 + 5) - 3) * 10) / 2).GetCurrentValue() << std::endl;
-    
+    try
+    {
+        //calc.calculate(0, '/');
+        cout << calc.calculate(2, '+')
+            .calculate(4, '-')
+            .calculate(5, '*')
+            .GetCurrentValue() << endl;
+
+        int result = Calculator::calculate(10, 10, '+');
+        cout << result << endl;
+
+        cout << ((((calc2 + 5) - 3) * 10) / 2).GetCurrentValue() << endl;
+    }
+    catch (const std::exception& error)
+    {
+        cout << "Error: " << error.what() << endl;
+    }
+
     return 0;
 }
 
