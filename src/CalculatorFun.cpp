@@ -1,6 +1,6 @@
 #include <iostream>
 #include "HeadCalculator.h"
-
+#include <stdexcept>
 Calculator& Calculator:: operator-(int value)
 {
 memory = memory - value;
@@ -74,27 +74,34 @@ int Calculator::calculate(const int& value1, const int& value2, const char& oper
     return result;
 
 }
-    Calculator& Calculator::calculate(const int& value, const char& operation)
+Calculator& Calculator::calculate(const int& value, const char& operation)
+{
+    switch (operation)
     {
-        switch (operation)
+    case '+':
+        memory += value;
+        break;
+
+    case '-':
+        memory -= value;
+        break;
+
+    case '*':
+        memory *= value;
+        break;
+
+    case '/':
+        if (value == 0)
         {
-        case '+':
-            memory += value;
-            break;
-
-        case '-':
-            memory -= value;
-            break;
-
-        case '*':
-            memory *= value;
-            break;
-
-        case '/':
-            if (value != 0)
-                memory /= value;
-            break;
+            throw std::runtime_error("Division by zero");
         }
 
-        return *this;
+        memory /= value;
+        break;
+
+    default:
+        throw std::invalid_argument("Invalid operation");
+
     }
+    return *this;
+}
